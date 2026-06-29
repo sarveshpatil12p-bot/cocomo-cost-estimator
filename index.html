@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCOMO Cost Estimator | Glass UI</title>
+  <meta name="description" content="Professional COCOMO software cost estimator with glass UI, effort, time, staff and cost calculation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="orb orb-three"></div>
+
+  <header class="site-header glass-panel">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <h1>COCOMO Estimator</h1>
+        <p>Software Cost Prediction Tool</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#estimator">Estimator</a>
+      <a href="#model">Model</a>
+      <a href="#tech">Tech Stack</a>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme">☾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">Software Engineering Project</div>
+        <h2>Project Cost Estimator using <span>COCOMO Model</span></h2>
+        <p>
+          Estimate effort, development time, required staff and total project cost using Basic and Intermediate COCOMO formulas with a premium glassmorphism interface.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#estimator">Start Estimation</a>
+          <a class="secondary-btn" href="#model">View Formula</a>
+        </div>
+      </div>
+      <div class="hero-card glass-panel">
+        <div class="mini-chart">
+          <span style="height: 42%"></span>
+          <span style="height: 72%"></span>
+          <span style="height: 58%"></span>
+          <span style="height: 90%"></span>
+          <span style="height: 64%"></span>
+        </div>
+        <h3>Live Estimation Dashboard</h3>
+        <p>COCOMO gives planning values in person-months, months, team size and cost.</p>
+        <div class="metric-row">
+          <div><strong id="heroEffort">26.93</strong><small>Person-Months</small></div>
+          <div><strong id="heroTime">8.75</strong><small>Months</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="estimator-grid">
+      <form id="estimateForm" class="glass-panel form-card">
+        <div class="section-title">
+          <p>Calculator</p>
+          <h2>Enter Project Details</h2>
+        </div>
+
+        <label>
+          Project Name
+          <input type="text" id="projectName" value="CampusOS AI" placeholder="Enter project name" required />
+        </label>
+
+        <div class="two-col">
+          <label>
+            Lines of Code
+            <input type="number" id="loc" value="10000" min="1" required />
+          </label>
+          <label>
+            Cost per Person-Month ₹
+            <input type="number" id="costPM" value="50000" min="1" required />
+          </label>
+        </div>
+
+        <div class="two-col">
+          <label>
+            Project Type
+            <select id="projectType">
+              <option value="organic">Organic</option>
+              <option value="semi_detached">Semi-Detached</option>
+              <option value="embedded">Embedded</option>
+            </select>
+          </label>
+          <label>
+            Model Type
+            <select id="modelType">
+              <option value="basic">Basic COCOMO</option>
+              <option value="intermediate">Intermediate COCOMO</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="eafBox" class="eaf-box">
+          <label>
+            EAF - Effort Adjustment Factor
+            <input type="number" id="eaf" value="1.00" min="0.1" step="0.01" />
+          </label>
+          <p>Use 1.00 for normal project. Increase it for high complexity, reliability or tool constraints.</p>
+        </div>
+
+        <button type="submit" class="primary-btn full">Calculate Estimate</button>
+        <button type="button" id="printBtn" class="secondary-btn full">Download / Print Report</button>
+      </form>
+
+      <section class="results-area">
+        <div class="glass-panel result-header">
+          <div>
+            <p>Result for</p>
+            <h2 id="resultProject">CampusOS AI</h2>
+          </div>
+          <div class="status-pill" id="riskPill">Low Risk</div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="result-card glass-panel">
+            <span>📦</span>
+            <p>KLOC</p>
+            <h3 id="klocOut">10.00</h3>
+          </article>
+          <article class="result-card glass-panel">
+            <span>⚙️</span>
+            <p>Effort</p>
+            <h3><span id="effortOut">26.93</span> PM</h3>
+          </article>
+          <article class="result-card glass-panel">
+            <span>⏱️</span>
+            <p>Development Time</p>
+            <h3><span id="timeOut">8.75</span> M</h3>
+          </article>
+          <article class="result-card glass-panel">
+            <span>👥</span>
+            <p>Average Staff</p>
+            <h3><span id="staffOut">3</span> Devs</h3>
+          </article>
+        </div>
+
+        <div class="glass-panel cost-panel">
+          <p>Total Estimated Project Cost</p>
+          <h2 id="costOut">₹13,46,500</h2>
+          <div class="progress-wrap">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel comparison-panel">
+          <div class="section-title small">
+            <p>Comparison</p>
+            <h2>All COCOMO Modes</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Effort</th>
+                  <th>Time</th>
+                  <th>Staff</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="model" class="info-section">
+      <div class="glass-panel info-card">
+        <div class="section-title">
+          <p>Formula</p>
+          <h2>Basic COCOMO Solving Steps</h2>
+        </div>
+        <ol>
+          <li>Convert project size: <strong>KLOC = LOC / 1000</strong></li>
+          <li>Select project mode: Organic, Semi-Detached or Embedded.</li>
+          <li>Calculate effort: <strong>Effort = a × KLOCᵇ</strong></li>
+          <li>Calculate time: <strong>Tdev = c × Effortᵈ</strong></li>
+          <li>Calculate staff: <strong>Staff = Effort / Tdev</strong></li>
+          <li>Calculate cost: <strong>Cost = Effort × Cost per Person-Month</strong></li>
+        </ol>
+      </div>
+      <div class="glass-panel info-card">
+        <div class="section-title">
+          <p>Constants</p>
+          <h2>COCOMO Mode Values</h2>
+        </div>
+        <table class="constants-table">
+          <thead><tr><th>Mode</th><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead>
+          <tbody>
+            <tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+            <tr><td>Semi-Detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+            <tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tech" class="tech-section glass-panel">
+      <div class="section-title centered">
+        <p>Technology</p>
+        <h2>Recommended Tech Stack</h2>
+      </div>
+      <div class="tech-grid">
+        <div><strong>Frontend</strong><span>HTML, CSS, JavaScript / React</span></div>
+        <div><strong>Backend</strong><span>Python FastAPI</span></div>
+        <div><strong>Database</strong><span>SQLite / PostgreSQL</span></div>
+        <div><strong>Charts</strong><span>Recharts / Chart.js</span></div>
+        <div><strong>Report</strong><span>Print, PDF, jsPDF</span></div>
+        <div><strong>Deploy</strong><span>Vercel + Render</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for Software Engineering Project • COCOMO Cost Estimator</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
